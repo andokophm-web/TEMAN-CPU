@@ -6,49 +6,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <style>
-    * {
+    html, body {
       margin: 0;
       padding: 0;
-      box-sizing: border-box;
-      font-family: 'Segoe UI', sans-serif;
-    }
-
-    body {
+      height: 100%;
+      overflow: hidden;
       background: #0f172a;
-      color: white;
-    }
-
-    /* Header */
-    .header {
-      height: 50px;
-      background: #1e293b;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 10px;
-      position: fixed;
-      width: 100%;
-      z-index: 10;
-    }
-
-    .title {
-      font-size: 14px;
-      font-weight: 600;
-    }
-
-    .btn {
-      background: #38bdf8;
-      border: none;
-      padding: 6px 10px;
-      border-radius: 6px;
-      font-size: 12px;
-      cursor: pointer;
-    }
-
-    /* Iframe */
-    .container {
-      margin-top: 50px;
-      height: calc(100vh - 50px);
     }
 
     iframe {
@@ -58,12 +21,13 @@
       background: white;
     }
 
-    /* Loading */
+    /* Loader */
     .loader {
       position: absolute;
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
+      color: white;
       font-size: 14px;
       opacity: 0.7;
     }
@@ -72,31 +36,12 @@
 
 <body>
 
-  <div class="header">
-    <div class="title">📋 Form Apps Script</div>
-    <button class="btn" onclick="reloadIframe()">🔄 Refresh</button>
-  </div>
+  <div class="loader" id="loader">Loading...</div>
 
-  <div class="container">
-    <div class="loader" id="loader">Loading...</div>
-
-    <iframe 
-      id="frame"
-      src="https://script.google.com/macros/s/AKfycbyfvApQNklQzNkMPUZCYhXKY5XqVID87WXtiTraiKRA7vQ1XgnQ-dZt0I5XjB9yyk6LAg/exec"
-      onload="hideLoader()">
-    </iframe>
-  </div>
-
-  <script>
-    function hideLoader() {
-      document.getElementById('loader').style.display = 'none';
-    }
-
-    function reloadIframe() {
-      document.getElementById('loader').style.display = 'block';
-      document.getElementById('frame').src += '';
-    }
-  </script>
+  <iframe 
+    src="https://script.google.com/macros/s/AKfycbyfvApQNklQzNkMPUZCYhXKY5XqVID87WXtiTraiKRA7vQ1XgnQ-dZt0I5XjB9yyk6LAg/exec"
+    onload="document.getElementById('loader').style.display='none'">
+  </iframe>
 
 </body>
 </html>
